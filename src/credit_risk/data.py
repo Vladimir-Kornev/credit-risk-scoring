@@ -7,12 +7,9 @@ def create_connection(db_path: str) -> duckdb.DuckDBPyConnection:
 
 
 def load_raw_tables(conn: duckdb.DuckDBPyConnection, raw_dir: str) -> None:
+    """Load the UCI Default of Credit Card Clients CSV into DuckDB."""
     raw = Path(raw_dir)
     conn.execute(f"""
-        CREATE TABLE IF NOT EXISTS application_train AS
-        SELECT * FROM read_csv_auto('{raw / 'application_train.csv'}', header=true)
-    """)
-    conn.execute(f"""
-        CREATE TABLE IF NOT EXISTS bureau AS
-        SELECT * FROM read_csv_auto('{raw / 'bureau.csv'}', header=true)
+        CREATE TABLE IF NOT EXISTS credit_clients AS
+        SELECT * FROM read_csv_auto('{raw / 'default_credit_clients.csv'}', header=true)
     """)
