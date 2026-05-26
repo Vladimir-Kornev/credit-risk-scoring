@@ -1,0 +1,23 @@
+# data (too large for git)
+data/raw/
+data/processed/
+
+# notebooks
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# env
+.env
+
+# mlflow artifacts (keep mlruns/ structure but not large artifacts)
+mlruns/*/artifacts/
