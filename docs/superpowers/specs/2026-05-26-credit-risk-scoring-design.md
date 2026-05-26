@@ -1,6 +1,8 @@
 # Credit Risk Scoring — Design Spec
 Date: 2026-05-26
 
+> **Dataset note (2026-05-26):** Switched from Home Credit Default Risk (Kaggle gated) to UCI Default of Credit Card Clients (public). Project structure unchanged; feature engineering adapted from bureau-join to wide-column aggregation.
+
 ## Overview
 
 A portfolio project demonstrating mid-level data science skills through a credit default prediction system. Uses the Home Credit Default Risk dataset (Kaggle). The deliverable is a hybrid project: polished notebooks for narrative and communication, a `src/` package for reusable pipeline code — mirroring how DS teams actually work.

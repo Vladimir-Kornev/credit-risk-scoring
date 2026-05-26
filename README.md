@@ -1,6 +1,6 @@
 # Credit Risk Scoring
 
-Predicting loan default probability using the [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk) dataset.
+Predicting next-month credit-card default probability using the [UCI Default of Credit Card Clients](https://archive.ics.uci.edu/ml/datasets/default+of+credit+card+clients) dataset (30,000 Taiwanese cardholders, Apr–Sep 2005).
 
 A portfolio project demonstrating end-to-end data science: SQL-based feature engineering with DuckDB, multi-model comparison tracked with MLflow, and SHAP explainability.
 
@@ -10,11 +10,11 @@ A portfolio project demonstrating end-to-end data science: SQL-based feature eng
 
 | Model | ROC-AUC | Gini | KS Stat |
 |---|---|---|---|
-| Logistic Regression | — | — | — |
-| XGBoost | — | — | — |
-| LightGBM | — | — | — |
+| Logistic Regression | 0.7445 | 0.4889 | 0.3900 |
+| XGBoost | 0.7778 | 0.5555 | 0.4261 |
+| LightGBM | **0.7778** | **0.5555** | **0.4315** |
 
-*(Fill in after running notebook 03)*
+LightGBM and XGBoost tie on ROC-AUC/Gini; LightGBM edges ahead on KS, so it is selected as the production candidate. SHAP explanations are in `docs/shap_summary.png` (global) and `docs/shap_waterfall.png` (highest-risk applicant).
 
 ---
 
@@ -49,11 +49,13 @@ pip install -e .
 
 **2. Download data**
 
-Go to [Kaggle competition page](https://www.kaggle.com/c/home-credit-default-risk/data) and download:
-- `application_train.csv`
-- `bureau.csv`
+The dataset is a single Excel file published by UCI. Download and convert to CSV:
 
-Place both files in `data/raw/`.
+```bash
+python -c "import pandas as pd; df = pd.read_excel('https://archive.ics.uci.edu/ml/machine-learning-databases/00350/default%20of%20credit%20card%20clients.xls', header=1); df = df.rename(columns={'default payment next month': 'DEFAULT'}); df.to_csv('data/raw/default_credit_clients.csv', index=False)"
+```
+
+This writes `data/raw/default_credit_clients.csv` (30,000 rows × 25 columns).
 
 **3. Run notebooks in order**
 

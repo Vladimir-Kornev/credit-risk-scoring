@@ -1,0 +1,15 @@
+artifact_uri: /Users/vladimir/Desktop/Data Science github/notebooks/../mlruns/866348504174061943/580e827691f64776acffda7f11d112a9/artifacts
+end_time: 1779809108990
+entry_point_name: ''
+experiment_id: '866348504174061943'
+lifecycle_stage: active
+run_id: 580e827691f64776acffda7f11d112a9
+run_name: xgboost
+run_uuid: 580e827691f64776acffda7f11d112a9
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779809106877
+status: 3
+tags: []
+user_id: vladimir

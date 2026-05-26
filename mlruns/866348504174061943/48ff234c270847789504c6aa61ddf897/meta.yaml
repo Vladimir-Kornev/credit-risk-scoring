@@ -1,0 +1,15 @@
+artifact_uri: /Users/vladimir/Desktop/Data Science github/notebooks/../mlruns/866348504174061943/48ff234c270847789504c6aa61ddf897/artifacts
+end_time: 1779809111661
+entry_point_name: ''
+experiment_id: '866348504174061943'
+lifecycle_stage: active
+run_id: 48ff234c270847789504c6aa61ddf897
+run_name: lightgbm
+run_uuid: 48ff234c270847789504c6aa61ddf897
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1779809108996
+status: 3
+tags: []
+user_id: vladimir
